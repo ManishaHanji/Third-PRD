@@ -1,0 +1,136 @@
+START
+
+Create Scanner object
+
+Display CampusTrack heading
+
+Read student ID
+Read complete student name
+
+Read age
+WHILE age is less than 16 OR greater than 30
+    Display invalid age message
+    Read age again
+END WHILE
+
+Display course menu
+
+Read course choice
+WHILE course choice is less than 1 OR greater than 3
+    Display invalid course choice message
+    Read course choice again
+END WHILE
+
+SWITCH course choice
+    CASE 1:
+        Assign BCA
+        Assign semester fee 30000
+    CASE 2:
+        Assign B.Sc Computer Science
+        Assign semester fee 35000
+    CASE 3:
+        Assign B.E/B.Tech
+        Assign semester fee 50000
+END SWITCH
+
+Read Java marks
+WHILE Java marks are less than 0 OR greater than 100
+    Display invalid marks message
+    Read Java marks again
+END WHILE
+
+Read SQL marks
+WHILE SQL marks are less than 0 OR greater than 100
+    Display invalid marks message
+    Read SQL marks again
+END WHILE
+
+Read Aptitude marks
+WHILE Aptitude marks are less than 0 OR greater than 100
+    Display invalid marks message
+    Read Aptitude marks again
+END WHILE
+
+Calculate total marks
+
+Calculate average using total marks / 3.0
+
+IF Java marks >= 35 AND SQL marks >= 35 AND Aptitude marks >= 35
+    Academic result = PASSED
+ELSE
+    Academic result = FAILED
+END IF
+
+IF academic result is FAILED
+    Grade = F
+ELSE IF average >= 75
+    Grade = A
+ELSE IF average >= 60
+    Grade = B
+ELSE IF average >= 50
+    Grade = C
+ELSE
+    Grade = D
+END IF
+
+Read attendance
+
+WHILE attendance is less than 0 OR greater than 100
+    Display invalid attendance message
+    Read attendance again
+END WHILE
+
+IF attendance >= 75
+    Attendance status = SUFFICIENT
+ELSE
+    Attendance status = SHORTAGE
+END IF
+
+Read fee paid
+
+WHILE fee paid is less than 0 OR greater than semester fee
+    Display invalid fee message
+    Read fee paid again
+END WHILE
+
+Calculate fee balance
+
+IF fee balance == 0
+    Fee status = CLEARED
+ELSE
+    Fee status = PENDING
+END IF
+
+IF academic result is PASSED
+   AND attendance >= 75
+   AND fee balance == 0
+    Semester status = SEMESTER CLEARED
+ELSE
+    Semester status = SEMESTER NOT CLEARED
+END IF
+
+Display complete student report
+
+IF semester status is SEMESTER NOT CLEARED
+    IF Java marks < 35
+        Display Java marks reason
+    END IF
+
+    IF SQL marks < 35
+        Display SQL marks reason
+    END IF
+
+    IF Aptitude marks < 35
+        Display Aptitude marks reason
+    END IF
+
+    IF attendance < 75
+        Display attendance reason
+    END IF
+
+    IF fee balance > 0
+        Display fee pending reason
+    END IF
+END IF
+
+STOP
